@@ -9,4 +9,7 @@ class Professors extends Model
 {
     /** @use HasFactory<\Database\Factories\ProfessorsFactory> */
     use HasFactory;
+    
+    protected $table ="professors";
+    protected $fillable=[];
 }

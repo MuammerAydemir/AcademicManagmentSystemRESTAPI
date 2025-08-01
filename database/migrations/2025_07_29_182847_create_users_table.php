@@ -12,8 +12,16 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
-            $table->id();
+            $table->ulid('id')->primary();
+            $table->ulid('role_id');
+            $table->string('username',100)->unique();
+            $table->string('email')->unique();
+            $table->string('password');
+            $table->date('birthday_date')->nullable();
             $table->timestamps();
+            
+            $table->foreign('role_id')->references('id')->on('roles')->onDelete('restrict');
+
         });
     }
 

@@ -9,4 +9,6 @@ class Exam_Results extends Model
 {
     /** @use HasFactory<\Database\Factories\ExamResultsFactory> */
     use HasFactory;
+    protected $table ="exam_results";
+    protected $fillable=[];
 }

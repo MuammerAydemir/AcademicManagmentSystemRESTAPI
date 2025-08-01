@@ -4,9 +4,18 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-
+use App\Enums\UserTypes;
 class Roles extends Model
 {
     /** @use HasFactory<\Database\Factories\RolesFactory> */
     use HasFactory;
+
+    protected $table ="roles";
+    protected $fillable=["role"];
+    protected $casts = [
+        'role' => UserTypes::class,
+    ];
+    public function users(){
+        return $this->hasMany(Users::class);
+    }
 }

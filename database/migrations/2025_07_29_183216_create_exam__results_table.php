@@ -12,8 +12,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('exam__results', function (Blueprint $table) {
-            $table->id();
+            $table->ulid('id');
+            $table->ulid('exam_id');
+            $table->ulid('student_id');
+            $table->float('grade',3,2);
             $table->timestamps();
+
+            $table->foreign('exam_id')->references('id')->on('exams')->onDelete('restrict');
+            $table->foreign('student_id')->references('id')->on('students')->onDelete('cascade');
         });
     }
 

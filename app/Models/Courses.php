@@ -9,4 +9,7 @@ class Courses extends Model
 {
     /** @use HasFactory<\Database\Factories\CoursesFactory> */
     use HasFactory;
+    
+    protected $table ="courses";
+    protected $fillable=[];
 }

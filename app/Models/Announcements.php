@@ -9,4 +9,7 @@ class Announcements extends Model
 {
     /** @use HasFactory<\Database\Factories\AnnouncementsFactory> */
     use HasFactory;
+    
+    protected $table ="announcements";
+    protected $fillable=[];
 }
