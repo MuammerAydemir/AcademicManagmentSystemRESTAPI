@@ -2,16 +2,19 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Course extends Model
 {
     /** @use HasFactory<\Database\Factories\CoursesFactory> */
-    use HasFactory;
+    use HasFactory,HasUlids;
 
     protected $table = "courses";
     protected $fillable = ['name','code','department_id','professor_id'];
+    protected $keyType = 'string';
+    public $incrementing = false;
     public function department()
     {
         return $this->belongsTo(Department::class,'department_id','id');

@@ -2,16 +2,17 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class User extends Model
 {
     /** @use HasFactory<\Database\Factories\UsersFactory> */
-    use HasFactory;
+    use HasFactory,HasUlids;
     protected $table ="users";
     protected $fillable=['username','email','password','birthday_date','role_id'];
-
+    protected $keyType = 'string';
     
     public function role(){
         return $this->belongsTo(Role::class,'role_id','id');

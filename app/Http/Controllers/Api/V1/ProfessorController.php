@@ -1,66 +1,35 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Api\V1;
 
-use App\Models\Professor;
-use App\Http\Requests\StoreProfessorRequest;
-use App\Http\Requests\UpdateProfessorRequest;
+use App\Http\Controllers\AbstractCrudController;
+use App\Http\Requests\ProfessorRequests\StoreProfessorRequest;
+use App\Http\Requests\ProfessorRequests\UpdateProfessorRequest;
+use App\Services\ProfessorService;
 
-class ProfessorController extends Controller
+class ProfessorController extends AbstractCrudController
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function __construct(ProfessorService $professorService)
     {
-        //
+        parent::__construct($professorService);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(StoreProfessorRequest $request)
     {
-        //
+        $professor = $this->service->createObj($request->validated());
+        return $this->success($professor, 'Request completed successfully.', 201);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Professor $professor)
+    public function update(UpdateProfessorRequest $request, string $id)
     {
-        //
+        $professor = $this->service->updateObj($id, $request->validated());
+        return $this->success($professor, 'Request completed successfully.', 200);
     }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Professor $professor)
+    public function coursesForProfessor(string $id)
     {
-        //
+        $relation='courses';
+        $users=$this->service->getRelatedEntitiesByRelation($id,$relation);
+        return $this->success($users, 'Request completed successfully.', 200);
     }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdateProfessorRequest $request, Professor $professor)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Professor $professor)
-    {
-        //
-    }
+   
 }

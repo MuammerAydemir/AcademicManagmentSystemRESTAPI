@@ -1,66 +1,49 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Api\V1;
 
-use App\Models\Student;
-use App\Http\Requests\StoreStudentRequest;
-use App\Http\Requests\UpdateStudentRequest;
+use App\Http\Controllers\AbstractCrudController;
+use App\Http\Requests\StudentRequests\AddCoursesToStudentRequest;
+use App\Http\Requests\StudentRequests\StoreStudentRequest;
+use App\Http\Requests\StudentRequests\UpdateStudentRequest;
+use App\Services\StudentService;
+use Illuminate\Http\Request;
 
-class StudentController extends Controller
+class StudentController extends AbstractCrudController
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+
+    public function __construct(StudentService $studentService)
     {
-        //
+        parent::__construct($studentService);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(StoreStudentRequest $request)
     {
-        //
+        $user = $this->service->createObj($request->validated());
+        return $this->success($user, 'Request completed successfully.', 201);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Student $student)
+    public function update(UpdateStudentRequest $request, string $id)
     {
-        //
+        $user = $this->service->updateObj($id, $request->validated());
+        return $this->success($user, 'Request completed successfully.', 200);
     }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Student $student)
+    public function addCourses(AddCoursesToStudentRequest $request, string $id)
     {
-        //
+        $this->service->addCoursesToStudent($id, $request->course_ids);
+
+        return $this->success(null, 'Request completed successfully.', 200);
     }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdateStudentRequest $request, Student $student)
+    public function coursesForStudents(string $id)
     {
-        //
+        $relation = 'courses';
+        $courses = $this->service->getRelatedEntitiesByRelation($id, $relation);
+        return $this->success($courses, 'Request completed successfully.', 200);
     }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Student $student)
+    public function examResultForStudents(string $id)
     {
-        //
+        $relation = 'exam_results';
+        $exam_result = $this->service->getRelatedEntitiesByRelation($id, $relation);
+        return $this->success($exam_result, 'Request completed successfully.', 200);
     }
 }

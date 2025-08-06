@@ -1,66 +1,33 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Api\V1;
 
-use App\Models\User;
-use App\Http\Requests\StoreUserRequest;
-use App\Http\Requests\UpdateUserRequest;
+use App\Http\Controllers\AbstractCrudController;
+use App\Http\Requests\UserRequests\StoreUserRequest;
+use App\Http\Requests\UserRequests\UpdateUserRequest;
+use App\Services\UserService;
 
-class UserController extends Controller
+
+class UserController extends AbstractCrudController
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function __construct(UserService $userService)
     {
-        //
+        parent::__construct($userService);
     }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
+    
     public function store(StoreUserRequest $request)
     {
-        //
+        $user =$this->service->createObj($request->validated());
+        return $this->success($user, 'Request completed successfully.', 201);
+    }
+    
+    public function update(UpdateUserRequest $request, string $id)
+    {
+        $user = $this->service->updateObj($id, $request->validated());
+        return $this->success($user, 'Request completed successfully.', 200);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(User  $user)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(User  $user)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdateUserRequest $request, User  $user)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(User  $user)
-    {
-        //
-    }
 }

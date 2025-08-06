@@ -1,66 +1,28 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Api\V1;
 
-use App\Models\Exam_Result;
-use App\Http\Requests\StoreExam_ResultRequest;
-use App\Http\Requests\UpdateExam_ResultRequest;
+use App\Http\Controllers\AbstractCrudController;
+use App\Services\Exam_ResultService;
+use App\Http\Requests\Exam_ResultRequests\StoreExam_ResultRequest;
+use App\Http\Requests\Exam_ResultRequests\UpdateExam_ResultRequest;
 
-class ExamResultController extends Controller
+class ExamResultController extends AbstractCrudController
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function __construct(Exam_ResultService $exam_resultservice)
     {
-        //
+        parent::__construct($exam_resultservice);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+     public function store(StoreExam_ResultRequest $request)
     {
-        //
+        $exam_result = $this->service->createObj($request->validated());
+        return $this->success($exam_result, 'Request completed successfully.', 201);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(StoreExam_ResultRequest $request)
+    public function update(UpdateExam_ResultRequest $request, string $id)
     {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Exam_Result $exam_Result)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Exam_Result $exam_Result)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdateExam_ResultRequest $request, Exam_Result $exam_Result)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Exam_Result $exam_Result)
-    {
-        //
+        $exam_result = $this->service->updateObj($id, $request->validated());
+        return $this->success($exam_result, 'Request completed successfully.', 200);
     }
 }

@@ -1,66 +1,32 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Api\V1;
 
-use App\Models\Exam;
-use App\Http\Requests\StoreExamRequest;
-use App\Http\Requests\UpdateExamRequest;
+use App\Http\Controllers\AbstractCrudController;
+use App\Http\Requests\ExamRequest\StoreExamRequest;
+use App\Http\Requests\ExamRequest\UpdateExamRequest;
+use App\Services\ExamService;
 
-class ExamController extends Controller
+class ExamController extends AbstractCrudController
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        //
+    public function __construct(ExamService $exam_service) {
+        parent::__construct($exam_service);
     }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(StoreExamRequest $request)
     {
-        //
+        $exam = $this->service->createObj($request->validated());
+        return $this->success($exam, 'Request completed successfully.', 201);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Exam $exam)
+    public function update(UpdateExamRequest $request, string $id)
     {
-        //
+        $exam = $this->service->updateObj($id, $request->validated());
+        return $this->success($exam, 'Request completed successfully.', 200);
     }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Exam $exam)
+    public function resultsForExam(string $id)
     {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdateExamRequest $request, Exam $exam)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Exam $exam)
-    {
-        //
+        $relation='exam_results';
+        $results=$this->service->getRelatedEntitiesByRelation($id,$relation);
+        return $this->success($results, 'Request completed successfully.', 200);
     }
 }

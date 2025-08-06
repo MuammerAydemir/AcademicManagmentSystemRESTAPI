@@ -1,66 +1,32 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Api\V1;
+use App\Http\Controllers\AbstractCrudController;
+use App\Http\Requests\DepartmentRequest;
+use App\Services\DepartmentService;
 
-use App\Models\Department;
-use App\Http\Requests\StoreDepartmentRequest;
-use App\Http\Requests\UpdateDepartmentRequest;
-
-class DepartmentController extends Controller
+class DepartmentController extends AbstractCrudController
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function __construct(DepartmentService $departmentService)
     {
-        //
+        parent::__construct($departmentService);
+    }
+    public function store(DepartmentRequest $request)
+    {
+        $deparment = $this->service->createObj($request->validated());
+        return $this->success($deparment, 'Request completed successfully.', 201);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function update(DepartmentRequest $request, string $id)
     {
-        //
+        $deparment = $this->service->updateObj($id, $request->validated());
+        return $this->success($deparment, 'Request completed successfully.', 200);
     }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(StoreDepartmentRequest $request)
+    public function coursesForDepartment(string $id)
     {
-        //
+        $relation='courses';
+        $courses=$this->service->getRelatedEntitiesByRelation($id,$relation);
+        return $this->success($courses, 'Request completed successfully.', 200);
     }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Department $department)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Department $department)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdateDepartmentRequest $request, Department $department)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Department $department)
-    {
-        //
-    }
+   
 }
