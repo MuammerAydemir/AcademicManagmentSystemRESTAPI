@@ -7,7 +7,6 @@ use App\Http\Requests\StudentRequests\AddCoursesToStudentRequest;
 use App\Http\Requests\StudentRequests\StoreStudentRequest;
 use App\Http\Requests\StudentRequests\UpdateStudentRequest;
 use App\Services\StudentService;
-use Illuminate\Http\Request;
 
 class StudentController extends AbstractCrudController
 {

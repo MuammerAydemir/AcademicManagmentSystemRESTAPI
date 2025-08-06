@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Services\AnnouncementService;
+use App\Services\Contracts\AnnouncementServiceInterface;
 use App\Services\Contracts\CourseServiceInterface;
 use App\Services\Contracts\DepartmentServiceInterface;
 use App\Services\Contracts\Exam_ResultServiceInterface;
@@ -35,6 +37,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(ProfessorServiceInterface::class, ProfessorService::class);
         $this->app->bind(ExamServiceInterface::class, ExamService::class);
         $this->app->bind(CourseServiceInterface::class, CourseService::class);
+        $this->app->bind(AnnouncementServiceInterface::class, AnnouncementService::class);
     }
 
     /**
