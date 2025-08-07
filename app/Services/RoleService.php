@@ -27,9 +27,15 @@ class RoleService extends BaseService implements RoleServiceInterface
             throw ValidationException::withMessages(['data'=>'The data sent cannot be empty.']);
         }
         $role = Role::findOrFail($id);
-        $role->update([
-            'role' => UserTypes::from($data['role']),
-        ]);
+        
+        $updateData = [];
+
+        if (array_key_exists('role', $data)) {
+            $updateData['role'] = UserTypes::from($data['role']);
+        }
+
+        $role->update($updateData);
+        
         return $role;
     }
 }

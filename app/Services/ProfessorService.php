@@ -20,7 +20,7 @@ class ProfessorService extends BaseService implements ProfessorServiceInterface
         }
         $professor = Professor::create([
             'title' => AcademicTitles::from($data['title']),
-            'user_id'=>$data['user_id']
+            'user_id' => $data['user_id']
         ]);
         return $professor;
     }
@@ -30,9 +30,14 @@ class ProfessorService extends BaseService implements ProfessorServiceInterface
             throw ValidationException::withMessages(['data' => 'The data sent cannot be empty.']);
         }
         $professor = Professor::findOrFail($id);
-        $professor->update([
-            'title' => AcademicTitles::from($data['title']),
-        ]);
-        return $professor;
+        
+        $updateData = [];
+
+        if (array_key_exists('title', $data)) {
+            $updateData['title'] = AcademicTitles::from($data['title']);
+        }
+
+        $professor->update($updateData);
+        return $updateData;
     }
 }
